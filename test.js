@@ -107,7 +107,7 @@ test('#sub', () => {
 
 test('lengths remain representable when their squares overflow or underflow', () => {
     const origin = new Point(0, 0);
-    for (const scale of [1e200, 1e-200]) {
+    for (const scale of [1e200, 5e-163, 1e-200]) {
         const p = new Point(3 * scale, 4 * scale);
         assert.ok(Math.abs(p.mag() / scale - 5) < 1e-12);
         assert.ok(Math.abs(p.dist(origin) / scale - 5) < 1e-12);
