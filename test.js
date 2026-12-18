@@ -104,3 +104,12 @@ test('#add', () => {
 test('#sub', () => {
     assert.deepEqual(new Point(0, 0).sub(new Point(10, 10)), new Point(-10, -10));
 });
+
+test('lengths remain representable when their squares overflow or underflow', () => {
+    const origin = new Point(0, 0);
+    for (const scale of [1e200, 1e-200]) {
+        const p = new Point(3 * scale, 4 * scale);
+        assert.ok(Math.abs(p.mag() / scale - 5) < 1e-12);
+        assert.ok(Math.abs(p.dist(origin) / scale - 5) < 1e-12);
+    }
+});

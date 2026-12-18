@@ -125,7 +125,7 @@ Point.prototype = {
      * @return {number} magnitude
      */
     mag() {
-        return Math.sqrt(this.x * this.x + this.y * this.y);
+        return magnitude(this.x, this.y);
     },
 
     /**
@@ -145,7 +145,7 @@ Point.prototype = {
      * @return {number} distance
      */
     dist(p) {
-        return Math.sqrt(this.distSqr(p));
+        return magnitude(this.x - p.x, this.y - p.y);
     },
 
     /**
@@ -321,3 +321,16 @@ Point.convert = function (p) {
     }
     throw new Error('Expected [x, y] or {x, y} point format');
 };
+
+/**
+ * @param {number} x
+ * @param {number} y
+ */
+function magnitude(x, y) {
+    const squared = x * x + y * y;
+    // Keep the usual fast path, but scale when squaring loses the length.
+    if (squared === Infinity || (squared === 0 && (x !== 0 || y !== 0))) {
+        return Math.hypot(x, y);
+    }
+    return Math.sqrt(squared);
+}
